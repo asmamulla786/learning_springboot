@@ -1,8 +1,11 @@
 package org.learning.irctc.service;
 
+import org.learning.di.annotations.Component;
 import org.learning.irctc.repository.BookingRepository;
+import org.learning.irctc.repository.MongoBookingRepository;
+import org.learning.irctc.repository.PostgresBookingRepository;
 
-
+@Component
 public class BookingService {
     private final StationService stationService;
     private final PaymentService paymentService;
@@ -14,7 +17,7 @@ public class BookingService {
                           PaymentService paymentService,
                           DiscountService discountService,
                           UserService userService,
-                          BookingRepository bookingRepository) {
+                          PostgresBookingRepository bookingRepository) {
         this.stationService = stationService;
         this.paymentService = paymentService;
         this.discountService = discountService;

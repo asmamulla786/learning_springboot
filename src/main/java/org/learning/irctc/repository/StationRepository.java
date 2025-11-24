@@ -1,10 +1,11 @@
 package org.learning.irctc.repository;
 
+import org.learning.di.annotations.Component;
 import org.learning.irctc.model.Station;
 
 import java.util.HashMap;
 
-
+@Component
 public class StationRepository {
     private static final HashMap<String, Station> stations = new HashMap<>();
 
@@ -13,6 +14,7 @@ public class StationRepository {
         stations.put("Pune", new Station("Pune", "02"));
         stations.put("Delhi", new Station("Delhi", "03"));
         stations.put("Bengaluru", new Station("Bengaluru", "04"));
+        stations.put("Hyd", new Station("Hyd", "05"));
     }
 
     public Station findStation(String name) {
